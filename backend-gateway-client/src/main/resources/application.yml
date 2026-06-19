@@ -9,7 +9,7 @@ spring:
     gateway:
       routes:
         - id: resources
-          uri: http://backend-resources:9191/api
+          uri: http://localhost:9191/api
           predicates:
             Path=/api/**
       default-filters: TokenRelay=
@@ -20,9 +20,9 @@ spring:
           backend-gateway-client:
             provider: my-provider
             client-id: backend-gateway-client
-            client-secret: <ключ от клиента backend-gateway-client>
+            client-secret: vGAMfsSCmmydMlb4MbHZ1y9b21vQshGf
             authorization-grant-type: authorization_code
-            redirect-uri: "http://backend-gateway-client:9090/login/oauth2/code/{registrationId}"
+            redirect-uri: http://backend-gateway-client:9090/login/oauth2/code/backend-gateway-client
             scope: openid
         provider:
           my-provider:
